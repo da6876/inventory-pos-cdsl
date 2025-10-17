@@ -40,7 +40,7 @@
             @role('Supplier')
             <div>
                 <p class="text-gray-600 font-medium">Company</p>
-                <p class="text-gray-900">{{ auth()->user()->supplierProfile->company_name ?? 'N/A' }}</p>
+                <p class="text-gray-900">{{ auth()->user()->name ?? 'N/A' }}</p>
             </div>
             @endrole
 

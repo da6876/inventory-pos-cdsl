@@ -33,8 +33,13 @@ class Product extends Model
         'update_date' => 'datetime',
     ];
 
-    /*public function products(): HasMany
+    public function category()
     {
-        return $this->hasMany(Product::class);
-    }*/
+        return $this->belongsTo(Category::class, 'category_id');
+    }
+
+    public function productType()
+    {
+        return $this->belongsTo(ProductType::class, 'product_type_id');
+    }
 }

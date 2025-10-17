@@ -36,7 +36,7 @@ class SalesController extends Controller
 
         try {
             $totalAmount = 0;
-    
+
             $sale = PosSale::create([
                 'terminal_id' => '1',
                 'user_id' => auth()->id(),
@@ -44,39 +44,39 @@ class SalesController extends Controller
                 'total_amount' => 0,
                 'payment_method' => $validated['payment_method'],
             ]);
-    
+
             foreach ($validated['items'] as $item) {
                 $lineTotal = $item['quantity'] * $item['price'];
                 $totalAmount += $lineTotal;
-    
+
                 PosSaleItem::create([
                     'sale_id' => $sale->id,
                     'product_id' => $item['product_id'],
                     'quantity' => $item['quantity'],
                     'unit_price' => $item['price'],
                 ]);
-    
+
                 // Fetch inventory record to get warehouse info
                 $inventory = ProductInventory::where('product_id', $item['product_id'])->first();
-    
+
                 if (!$inventory) {
                     DB::rollBack();
                     return response()->json([
                         'message' => "No inventory found for product ID {$item['product_id']}"
                     ], 400);
                 }
-    
+
                 if ($inventory->quantity < $item['quantity']) {
                     DB::rollBack();
                     return response()->json([
                         'message' => "Insufficient stock for product ID {$item['product_id']}"
                     ], 400);
                 }
-    
+
                 // Deduct stock
                 $inventory->quantity -= $item['quantity'];
                 $inventory->save();
-    
+
                 StockMovement::create([
                     'product_id'     => $item['product_id'],
                     'warehouse_id'   => $inventory->warehouse_id,
@@ -86,17 +86,15 @@ class SalesController extends Controller
                     'reference_type' => 'sale',
                     'reference_id'   => $sale->id,
                     'moved_at'       => now(),
-                    'created_by'     => auth()->id(), // If you use audit columns
+                    'created_by'     => auth()->id(),
                 ]);
             }
-    
-            // Update total on sale
             $sale->update([
                 'total_amount' => $totalAmount
             ]);
-    
+
             DB::commit();
-    
+
             return response()->json([
                 'message' => 'Sale completed successfully',
                 'sale_id' => $sale->id,

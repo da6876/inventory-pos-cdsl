@@ -1,5 +1,4 @@
-<aside id="sidebar"
-       class="fixed top-12 left-0 bg-white shadow-md w-52 h-[calc(100vh-3rem)] overflow-y-auto transition-transform duration-300 ease-in-out z-40">
+<aside id="sidebar" class="fixed top-12 left-0 bg-white shadow-md w-52 h-[calc(100vh-3rem)] overflow-y-auto transition-transform duration-300 ease-in-out z-40">
     <nav class="mt-3 px-2">
         <ul class="space-y-1">
             <!-- Everyone sees Dashboard -->
@@ -112,8 +111,24 @@
                     </ul>
                 </details>
             </li>
+            <li>
+                <details class="group" {{ request()->is('purchase*') ? 'open' : '' }}>
+                    <summary class="flex items-center px-2 py-2 text-xs font-medium rounded cursor-pointer
+                            {{ request()->is('purchase*') ? 'bg-blue-100 text-blue-600 font-semibold' : 'text-gray-600 hover:bg-gray-100' }}">
+                        <svg class="w-4 h-4 mr-2 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                  d="M16 7a4 4 0 00-8 0v4a4 4 0 008 0V7z" />
+                        </svg>
+                        Report
+                    </summary>
+                    <ul class="ml-4 mt-1 space-y-1">
+                        <li><a href="{{ url('purchase') }}" class="flex items-center px-2 py-1 text-xs rounded {{ request()->is('purchase') ? 'bg-blue-100 text-blue-600 font-semibold' : 'text-gray-500 hover:bg-gray-100' }}">POS Sales Report</a></li>
+                        <li><a href="{{ url('purchase') }}" class="flex items-center px-2 py-1 text-xs rounded {{ request()->is('purchase') ? 'bg-blue-100 text-blue-600 font-semibold' : 'text-gray-500 hover:bg-gray-100' }}">Online Sales Report</a></li>
+                        <li><a href="{{ url('purchase') }}" class="flex items-center px-2 py-1 text-xs rounded {{ request()->is('purchase') ? 'bg-blue-100 text-blue-600 font-semibold' : 'text-gray-500 hover:bg-gray-100' }}">Stock Report</a></li>
+                    </ul>
+                </details>
+            </li>
             @endhasanyrole
-
         </ul>
     </nav>
 </aside>

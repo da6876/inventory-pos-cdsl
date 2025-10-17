@@ -22,27 +22,24 @@
         </div>
 
         <div class="p-4">
-            <form id="product-form" method="POST" class="space-y-4">
+            <form id="product-form" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <!-- Name -->
+                <!-- First 2 rows with 3 columns each -->
+                <div class="grid grid-cols-3 gap-3">
+                    <!-- Row 1 -->
                     <div>
                         <label class="text-[11px] font-medium text-gray-700 block mb-1">Product Name</label>
                         <input type="text" name="name" id="name"
                                class="form-input w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
                                placeholder="Enter Product Name" required>
                     </div>
-
-                    <!-- SKU -->
                     <div>
                         <label class="text-[11px] font-medium text-gray-700 block mb-1">SKU</label>
                         <input type="text" name="sku" id="sku"
                                class="form-input w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
                                placeholder="Enter SKU" required>
                     </div>
-
-                    <!-- Description -->
                     <div>
                         <label class="text-[11px] font-medium text-gray-700 block mb-1">Description</label>
                         <input type="text" name="description" id="description"
@@ -50,23 +47,19 @@
                                placeholder="Enter Description">
                     </div>
 
-                    <!-- Price -->
+                    <!-- Row 2 -->
                     <div>
                         <label class="text-[11px] font-medium text-gray-700 block mb-1">Price</label>
                         <input type="number" name="price" id="price" step="0.01"
                                class="form-input w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
                                placeholder="Enter Price" required>
                     </div>
-
-                    <!-- Cost -->
                     <div>
                         <label class="text-[11px] font-medium text-gray-700 block mb-1">Cost</label>
                         <input type="number" name="cost" id="cost" step="0.01"
                                class="form-input w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
                                placeholder="Enter Cost" required>
                     </div>
-
-                    <!-- Stock Quantity -->
                     <div>
                         <label class="text-[11px] font-medium text-gray-700 block mb-1">Stock Quantity</label>
                         <input type="number" name="stock_quantity" id="stock_quantity"
@@ -75,64 +68,86 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <!-- Supplier -->
-                    <div>
-                        <label class="text-[11px] font-medium text-gray-700 block mb-1">Supplier</label>
-                        <select name="supplier_id" id="supplier_id"
-                                class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
-                            <!-- Options populated dynamically -->
-                        </select>
+                <!-- Next 3 rows with 2 inputs on left and 1 image upload box on right spanning all 3 rows -->
+                <div class="grid grid-cols-4 gap-3 mt-6">
+                    <!-- Left inputs column spans first 3 rows vertically but arranged normally -->
+                    <div class="col-span-3 grid grid-rows-3 gap-3">
+                        <!-- Row 3 inputs -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] font-medium text-gray-700 block mb-1">Supplier</label>
+                                <select name="supplier_id" id="supplier_id"
+                                        class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
+                                    <!-- Options populated dynamically -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] font-medium text-gray-700 block mb-1">Brand</label>
+                                <select name="brand_id" id="brand_id"
+                                        class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
+                                    <!-- Options populated dynamically -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row 4 inputs -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] font-medium text-gray-700 block mb-1">Product Type</label>
+                                <select name="product_type_id" id="product_type_id"
+                                        class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
+                                    <!-- Options populated dynamically -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] font-medium text-gray-700 block mb-1">Category</label>
+                                <select name="category_id" id="category_id"
+                                        class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
+                                    <!-- Options populated dynamically -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row 5 inputs -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-[11px] font-medium text-gray-700 block mb-1">SubCategory</label>
+                                <select name="subcategory_id" id="subcategory_id"
+                                        class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
+                                    <!-- Options populated dynamically -->
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[11px] font-medium text-gray-700 block mb-1">Status</label>
+                                <select name="status" id="status"
+                                        class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
+                                    <option value="A">Active</option>
+                                    <option value="I">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Brand -->
-                    <div>
-                        <label class="text-[11px] font-medium text-gray-700 block mb-1">Brand</label>
-                        <select name="brand_id" id="brand_id"
-                                class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
-                            <!-- Options populated dynamically -->
-                        </select>
-                    </div>
+                    <!-- Image upload box - spans 3 rows -->
+                    <div class="row-span-1">
+                        <label class="text-[11px] font-medium text-gray-700 block mb-1">Product Image</label>
+                        <div id="upload_box" class="w-full h-full border-2 border-dashed border-gray-300 rounded cursor-pointer flex flex-col items-center justify-center p-6 text-gray-500 text-[11px] hover:border-blue-500 hover:text-blue-600 transition relative">
+                            <div id="upload_prompt" class="flex flex-col items-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 12l-4-4m0 0l-4 4m4-4v12" />
+                                </svg>
+                                <p>Click or drag image here to upload</p>
+                            </div>
 
-                    <!-- Product Type -->
-                    <div>
-                        <label class="text-[11px] font-medium text-gray-700 block mb-1">Product Type</label>
-                        <select name="product_type_id" id="product_type_id"
-                                class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
-                            <!-- Options populated dynamically -->
-                        </select>
-                    </div>
+                            <img id="image_preview" src="" alt="Image Preview"
+                                 class="max-h-[150px] rounded border border-gray-300 hidden absolute top-2 bottom-2 left-2 right-2 object-contain" />
 
-                    <!-- Category -->
-                    <div>
-                        <label class="text-[11px] font-medium text-gray-700 block mb-1">Category</label>
-                        <select name="category_id" id="category_id"
-                                class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
-                            <!-- Options populated dynamically -->
-                        </select>
-                    </div>
-
-                    <!-- SubCategory -->
-                    <div>
-                        <label class="text-[11px] font-medium text-gray-700 block mb-1">SubCategory</label>
-                        <select name="subcategory_id" id="subcategory_id"
-                                class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
-                            <!-- Options populated dynamically -->
-                        </select>
-                    </div>
-
-                    <!-- Status -->
-                    <div>
-                        <label class="text-[11px] font-medium text-gray-700 block mb-1">Status</label>
-                        <select name="status" id="status"
-                                class="form-select w-full text-[11px] border border-gray-300 rounded px-2 py-1 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white" required>
-                            <option value="A">Active</option>
-                            <option value="I">Inactive</option>
-                        </select>
+                            <input type="file" name="product_image" id="product_image" accept="image/*" class="hidden" />
+                        </div>
                     </div>
                 </div>
 
-                <!-- Submit -->
+                <!-- Submit button -->
                 <div class="flex justify-end pt-2">
                     <button type="submit"
                             class="text-[11px] font-medium bg-blue-600 text-white px-3 py-1.5 rounded hover:bg-blue-700 transition">
@@ -140,77 +155,124 @@
                     </button>
                 </div>
 
-                <!-- JS for populating dropdowns -->
-                <script>
-                    const endpoints = {
-                        category_id: '/select/categorys',
-                        supplier_id: '/select/suppliers',
-                        brand_id: '/select/brands',
-                        product_type_id: '/select/product-types'
-                    };
-
-                    // Load independent dropdowns with default "Select..." option
-                    for (const [field, url] of Object.entries(endpoints)) {
-                        fetch(url)
-                            .then(res => res.json())
-                            .then(data => {
-                                const select = document.getElementById(field);
-
-                                // Add default option
-                                const defaultOption = document.createElement('option');
-                                defaultOption.value = '';
-                                defaultOption.textContent = 'Select ' + field.replace('_id', '').replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
-                                select.appendChild(defaultOption);
-
-                                data.forEach(item => {
-                                    const option = document.createElement('option');
-                                    option.value = item.id;
-                                    option.textContent = item.name;
-                                    select.appendChild(option);
-                                });
-                            });
-                    }
-
-                    // Handle SubCategory based on selected Category
-                    const categorySelect = document.getElementById('category_id');
-                    const subcategorySelect = document.getElementById('subcategory_id');
-
-                    // Initially disable product select
-                    subcategorySelect.disabled = true;
-                    subcategorySelect.innerHTML = '<option value="">Select SubCategory</option>';
-
-                    categorySelect.addEventListener('change', function () {
-                        const categoryId = this.value;
-
-                        // Reset product
-                        subcategorySelect.innerHTML = '<option value="">Select SubCategory</option>';
-
-                        if (!categoryId) {
-                            subcategorySelect.disabled = true;
-                            return;
-                        }
-
-                        // Fetch subcategories for the selected category
-                        fetch(`/select/subcategories?category_id=${categoryId}`)
-                            .then(res => res.json())
-                            .then(data => {
-                                data.forEach(item => {
-                                    const option = document.createElement('option');
-                                    option.value = item.id;
-                                    option.textContent = item.name;
-                                    subcategorySelect.appendChild(option);
-                                });
-                                subcategorySelect.disabled = false;
-                            });
-                    });
-                </script>
             </form>
-
+            </form>
         </div>
     </div>
 @endsection
 
 @push('scripts')
+    <script>
+        const endpoints = {
+            category_id: '/select/categorys',
+            supplier_id: '/select/suppliers',
+            brand_id: '/select/brands',
+            product_type_id: '/select/product-types'
+        };
+
+        // Load independent dropdowns with default "Select..." option
+        for (const [field, url] of Object.entries(endpoints)) {
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    const select = document.getElementById(field);
+
+                    // Add default option
+                    const defaultOption = document.createElement('option');
+                    defaultOption.value = '';
+                    defaultOption.textContent = 'Select ' + field.replace('_id', '').replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+                    select.appendChild(defaultOption);
+
+                    data.forEach(item => {
+                        const option = document.createElement('option');
+                        option.value = item.id;
+                        option.textContent = item.name;
+                        select.appendChild(option);
+                    });
+                });
+        }
+
+        // Handle SubCategory based on selected Category
+        const categorySelect = document.getElementById('category_id');
+        const subcategorySelect = document.getElementById('subcategory_id');
+
+        // Initially disable product select
+        subcategorySelect.disabled = true;
+        subcategorySelect.innerHTML = '<option value="">Select SubCategory</option>';
+
+        categorySelect.addEventListener('change', function () {
+            const categoryId = this.value;
+
+            // Reset product
+            subcategorySelect.innerHTML = '<option value="">Select SubCategory</option>';
+
+            if (!categoryId) {
+                subcategorySelect.disabled = true;
+                return;
+            }
+
+            // Fetch subcategories for the selected category
+            fetch(`/select/subcategories?category_id=${categoryId}`)
+                .then(res => res.json())
+                .then(data => {
+                    data.forEach(item => {
+                        const option = document.createElement('option');
+                        option.value = item.id;
+                        option.textContent = item.name;
+                        subcategorySelect.appendChild(option);
+                    });
+                    subcategorySelect.disabled = false;
+                });
+        });
+    </script>
+
+    <!-- JS for upload box -->
+    <script>
+        const uploadBox = document.getElementById('upload_box');
+        const imageInput = document.getElementById('product_image');
+        const imagePreview = document.getElementById('image_preview');
+        const uploadPrompt = document.getElementById('upload_prompt');
+
+        uploadBox.addEventListener('click', () => imageInput.click());
+
+        uploadBox.addEventListener('dragover', e => {
+            e.preventDefault();
+            uploadBox.classList.add('border-blue-500', 'text-blue-600');
+        });
+
+        uploadBox.addEventListener('dragleave', e => {
+            e.preventDefault();
+            uploadBox.classList.remove('border-blue-500', 'text-blue-600');
+        });
+
+        uploadBox.addEventListener('drop', e => {
+            e.preventDefault();
+            uploadBox.classList.remove('border-blue-500', 'text-blue-600');
+            if (e.dataTransfer.files.length) {
+                imageInput.files = e.dataTransfer.files;
+                showPreview();
+            }
+        });
+
+        imageInput.addEventListener('change', showPreview);
+
+        function showPreview() {
+            const file = imageInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    imagePreview.src = e.target.result;
+                    imagePreview.classList.remove('hidden');
+                    uploadPrompt.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            } else {
+                imagePreview.src = '';
+                imagePreview.classList.add('hidden');
+                uploadPrompt.classList.remove('hidden');
+            }
+        }
+    </script>
     <script>
         $('#product-form').on('submit', function (e) {
             e.preventDefault();
@@ -218,25 +280,15 @@
             // Clear previous errors
             clearErrors();
 
-            let formData = {
-                name: $('#name').val(),
-                sku: $('#sku').val(),
-                supplier_id: $('#supplier_id').val(),
-                brand_id: $('#brand_id').val(),
-                product_type_id: $('#product_type_id').val(),
-                category_id: $('#category_id').val(),
-                subcategory_id: $('#subcategory_id').val(),
-                price: $('#price').val(),
-                cost: $('#cost').val(),
-                description: $('#description').val(),
-                status: $('#status').val(),
-                _token: '{{ csrf_token() }}'
-            };
+            let form = $('#product-form')[0];
+            let formData = new FormData(form);
 
             $.ajax({
                 url: '{{ route('product.store') }}',
                 method: 'POST',
                 data: formData,
+                processData: false,   // <--- add this
+                contentType: false,   // <--- add this
                 success: function (response) {
                     Swal.fire({
                         icon: 'success',
