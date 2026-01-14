@@ -30,8 +30,6 @@
     <div class="flex flex-col lg:flex-row gap-6">
         <aside class="w-full lg:w-1/4 bg-white rounded-lg shadow-sm p-4 h-fit sticky top-20">
             <h3 class="text-lg font-semibold mb-4 text-gray-800">Filter Products</h3>
-
-            <!-- 🗂️ Category Filter -->
             <div class="mb-6">
                 <label for="category-filter" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
                 <select id="category-filter" class="w-full border border-gray-300 rounded px-3 py-2 text-sm">
@@ -39,8 +37,6 @@
                     <!-- Dynamically populated -->
                 </select>
             </div>
-
-            <!-- 🏷️ Product Type Filter -->
             <div class="mb-6">
                 <label for="type-filter" class="block text-sm font-medium text-gray-700 mb-1">Product Type</label>
                 <select id="type-filter" class="w-full border border-gray-300 rounded px-3 py-2 text-sm">
@@ -48,8 +44,6 @@
                     <!-- Dynamically populated -->
                 </select>
             </div>
-
-            <!-- 🔽 Sorting -->
             <div>
                 <label for="sort-filter" class="block text-sm font-medium text-gray-700 mb-1">Sort By</label>
                 <select id="sort-filter" class="w-full border border-gray-300 rounded px-3 py-2 text-sm">
@@ -61,10 +55,9 @@
             </div>
         </aside>
         <section class="w-full lg:w-3/4">
-
             <div id="toast-container" class="fixed top-5 right-5 space-y-2 z-50 max-w-md w-full"></div>
             <div class="flex justify-end mb-4">
-                <input type="text" id="search-input" placeholder="Search products..." class="w-full md:w-1/2 border border-gray-300 rounded-md px-4 py-2 text-sm focus:ring-2 focus:ring-blue-400"/>
+                <input type="text" id="search-input" placeholder="Search products..." class="w-full  border border-gray-300 rounded-md px-4 py-2 text-sm focus:ring-2 focus:ring-blue-400"/>
             </div>
             <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-6">
                 <div class="col-span-full text-center text-gray-500" id="loading-msg">Loading products...</div>
